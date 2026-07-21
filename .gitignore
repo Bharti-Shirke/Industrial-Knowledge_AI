@@ -1,0 +1,27 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Environment variables
+.env
+backend/.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# PyMuPDF cache (if any)
+*.pymupdf
+
+# Hugging Face cache (optional)
+.cache/

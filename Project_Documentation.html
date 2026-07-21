@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Industrial Knowledge AI — Project Documentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #818cf8;
+            --primary-bg: #eef2ff;
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --warning: #d97706;
+            --warning-bg: #fffbeb;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --info: #0284c7;
+            --info-bg: #f0f9ff;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --bg: #ffffff;
+            --bg-subtle: #f8fafc;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            font-size: 14px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* Print styles */
+        @media print {
+            body { font-size: 11px; line-height: 1.5; }
+            .page-break { page-break-before: always; }
+            .no-break { page-break-inside: avoid; }
+            .cover { page-break-after: always; }
+            pre, table { page-break-inside: avoid; }
+            h2, h3 { page-break-after: avoid; }
+        }
+
+        /* Cover Page */
+        .cover {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            color: white;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(99,102,241,0.2), transparent 70%);
+            top: -100px; right: -100px;
+            border-radius: 50%;
+        }
+
+        .cover::after {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(34,211,238,0.12), transparent 70%);
+            bottom: -80px; left: -80px;
+            border-radius: 50%;
+        }
+
+        .cover-icon {
+            width: 100px; height: 100px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 32px;
+            box-shadow: 0 0 60px rgba(99,102,241,0.4);
+            position: relative; z-index: 1;
+        }
+
+        .cover h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff, #c7d2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative; z-index: 1;
+        }
+
+        .cover .subtitle {
+            font-size: 1.3rem;
+            color: #a5b4fc;
+            font-weight: 400;
+            margin-bottom: 40px;
+            position: relative; z-index: 1;
+        }
+
+        .cover-meta {
+            display: flex; gap: 32px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            position: relative; z-index: 1;
+        }
+
+        .cover-meta span { display: flex; align-items: center; gap: 6px; }
+
+        /* Content Area */
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Headings */
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 48px 0 20px 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 32px 0 12px 0;
+        }
+
+        h3 code {
+            background: var(--primary-bg);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+        }
+
+        h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin: 20px 0 8px 0;
+        }
+
+        p {
+            margin-bottom: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px 0;
+            font-size: 0.88rem;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        thead { background: var(--bg-subtle); }
+
+        th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text);
+            border-bottom: 2px solid var(--border);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: var(--bg-subtle); }
+
+        /* Code blocks */
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px 24px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 14px 0 20px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            border: 1px solid #1e293b;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-subtle);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            color: var(--primary);
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        /* Callout boxes */
+        .callout {
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin: 16px 0;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: 0.88rem;
+        }
+
+        .callout-icon {
+            flex-shrink: 0;
+            width: 22px; height: 22px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            margin-top: 1px;
+        }
+
+        .callout.note {
+            background: var(--info-bg);
+            border-left: 3px solid var(--info);
+            color: #0c4a6e;
+        }
+        .callout.note .callout-icon { background: var(--info); color: white; }
+
+        .callout.important {
+            background: var(--warning-bg);
+            border-left: 3px solid var(--warning);
+            color: #78350f;
+        }
+        .callout.important .callout-icon { background: var(--warning); color: white; }
+
+        .callout.warning {
+            background: var(--danger-bg);
+            border-left: 3px solid var(--danger);
+            color: #7f1d1d;
+        }
+        .callout.warning .callout-icon { background: var(--danger); color: white; }
+
+        .callout.tip {
+            background: var(--success-bg);
+            border-left: 3px solid var(--success);
+            color: #064e3b;
+        }
+        .callout.tip .callout-icon { background: var(--success); color: white; }
+
+        /* File tree */
+        .file-tree {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 24px 28px;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            line-height: 1.8;
+            margin: 16px 0 24px 0;
+            border: 1px solid #1e293b;
+        }
+
+        .file-tree .folder { color: #818cf8; }
+        .file-tree .file { color: #e2e8f0; }
+        .file-tree .comment { color: #64748b; }
+
+        /* Architecture diagram */
+        .architecture-box {
+            background: linear-gradient(135deg, var(--bg-subtle), #f0f0ff);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .flow-step {
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .flow-step.extract { background: #dbeafe; color: #1e40af; }
+        .flow-step.chunk { background: #e0e7ff; color: #3730a3; }
+        .flow-step.embed { background: #ede9fe; color: #5b21b6; }
+        .flow-step.index { background: #fae8ff; color: #86198f; }
+        .flow-step.search { background: #fce7f3; color: #9d174d; }
+        .flow-step.gemini { background: #ccfbf1; color: #065f46; }
+
+        .flow-arrow {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Ordered list */
+        ol, ul {
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+
+        /* Horizontal rule */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 36px 0;
+        }
+
+        /* Module card */
+        .module-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+            background: var(--bg);
+            transition: box-shadow 0.2s;
+        }
+
+        .module-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .module-badge {
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .module-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .func-sig {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 6px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* TOC */
+        .toc {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px 32px;
+            margin: 32px 0;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .toc ol {
+            list-style: none;
+            padding: 0;
+            counter-reset: toc;
+        }
+
+        .toc li {
+            counter-increment: toc;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border-light);
+            font-weight: 500;
+        }
+
+        .toc li:last-child { border-bottom: none; }
+
+        .toc li::before {
+            content: counter(toc, decimal-leading-zero);
+            color: var(--primary);
+            font-weight: 700;
+            margin-right: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        /* Step cards */
+        .step {
+            display: flex;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .step-number {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-content { flex: 1; }
+        .step-content h4 { margin-top: 4px; color: var(--text); }
+
+        strong { color: var(--text); }
+
+        /* Footer */
+        .doc-footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+    <div class="cover-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+        </svg>
+    </div>
+    <h1>Industrial Knowledge AI</h1>
+    <p class="subtitle">Project Documentation & Technical Reference</p>
+    <div class="cover-meta">
+        <span>📅 July 2026</span>
+        <span>🔧 Python + FastAPI + FAISS + Gemini</span>
+        <span>📄 v1.0</span>
+    </div>
+</div>
+
+<!-- ==================== CONTENT ==================== -->
+<div class="content">
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc">
+        <h3>📑 Table of Contents</h3>
+        <ol>
+            <li>Project Overview</li>
+            <li>Architecture & RAG Pipeline</li>
+            <li>Project Structure</li>
+            <li>Backend Modules — Detailed Breakdown</li>
+            <li>Frontend</li>
+            <li>How to Run the Project</li>
+            <li>How to Use</li>
+            <li>API Reference</li>
+            <li>Key Dependencies</li>
+            <li>Troubleshooting</li>
+        </ol>
+    </div>
+
+    <!-- SECTION 1 -->
+    <h2><span class="num">1</span> Project Overview</h2>
+
+    <p><strong>Industrial Knowledge AI</strong> is a document-based question-answering application that lets users upload industrial PDF documents and ask questions about their content. It uses a <strong>Retrieval-Augmented Generation (RAG)</strong> pipeline combining:</p>
+
+    <ul>
+        <li><strong>FAISS</strong> (Facebook AI Similarity Search) — for fast vector similarity search</li>
+        <li><strong>Sentence-Transformers</strong> — for generating text embeddings</li>
+        <li><strong>Google Gemini</strong> (via <code>google-genai</code> SDK) — for generating natural language answers</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr><th>Component</th><th>Technology</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Backend</strong></td><td>Python (FastAPI + Uvicorn)</td><td>REST API for PDF upload, indexing, and Q&A</td></tr>
+            <tr><td><strong>Frontend</strong></td><td>HTML + CSS + JavaScript</td><td>Chat-style web UI with drag-and-drop upload</td></tr>
+        </tbody>
+    </table>
+
+    <!-- SECTION 2 -->
+    <div class="page-break"></div>
+    <h2><span class="num">2</span> Architecture & RAG Pipeline</h2>
+
+    <h3>Upload Phase (Indexing)</h3>
+    <div class="architecture-box">
+        <div class="flow-diagram">
+            <span class="flow-step extract">📄 PDF Upload</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step extract">📝 Text Extraction<br><small>PyMuPDF</small></span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step chunk">✂️ Chunking<br><small>LangChain (500 chars)</small></span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step embed">🔢 Embeddings<br><small>MiniLM-L6-v2</small></span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step index">💾 FAISS Index<br><small>Saved to disk</small></span>
+        </div>
+    </div>
+
+    <h3>Query Phase (Q&A)</h3>
+    <div class="architecture-box">
+        <div class="flow-diagram">
+            <span class="flow-step extract">❓ User Question</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step embed">🔢 Query Embedding<br><small>MiniLM-L6-v2</small></span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step search">🔍 FAISS Search<br><small>Top-3 chunks</small></span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step gemini">🤖 Gemini API<br><small>Generate answer</small></span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step chunk">💬 AI Answer</span>
+        </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="page-break"></div>
+    <h2><span class="num">3</span> Project Structure</h2>
+
+    <div class="file-tree">
+<span class="folder">Industrial-Knowledge-AI/</span>
+├── <span class="file">.env</span> <span class="comment">                          # API keys (GOOGLE_API_KEY)</span>
+├── <span class="file">.gitignore</span>
+├── <span class="file">README.md</span>
+│
+├── <span class="folder">backend/</span>
+│   ├── <span class="file">__init__.py</span> <span class="comment">               # Makes backend a Python package</span>
+│   ├── <span class="file">app.py</span> <span class="comment">                    # FastAPI app (/upload and /chat)</span>
+│   ├── <span class="file">upload.py</span> <span class="comment">                 # PDF text extraction (PyMuPDF)</span>
+│   ├── <span class="file">chunk.py</span> <span class="comment">                  # Text chunking (LangChain)</span>
+│   ├── <span class="file">model.py</span> <span class="comment">                  # Loads SentenceTransformer model</span>
+│   ├── <span class="file">embeddings.py</span> <span class="comment">             # Generates embeddings from chunks</span>
+│   ├── <span class="file">index_documents.py</span> <span class="comment">        # Creates and saves FAISS index</span>
+│   ├── <span class="file">rag.py</span> <span class="comment">                    # Retrieves relevant chunks</span>
+│   ├── <span class="file">gemini.py</span> <span class="comment">                 # Sends prompt to Gemini API</span>
+│   ├── <span class="file">requirements.txt</span> <span class="comment">          # Python dependencies</span>
+│   ├── <span class="folder">venv/</span> <span class="comment">                     # Python virtual environment</span>
+│   ├── <span class="folder">documents/</span> <span class="comment">                # Uploaded PDFs stored here</span>
+│   └── <span class="folder">faiss_index/</span> <span class="comment">              # Saved FAISS index + chunks</span>
+│       ├── <span class="file">index.faiss</span>
+│       └── <span class="file">chunks.pkl</span>
+│
+└── <span class="folder">frontend/</span>
+    ├── <span class="file">index.html</span> <span class="comment">                # Main UI page</span>
+    ├── <span class="file">style.css</span> <span class="comment">                 # Design system (dark theme)</span>
+    └── <span class="file">script.js</span> <span class="comment">                 # Upload, chat, and UI logic</span>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="page-break"></div>
+    <h2><span class="num">4</span> Backend Modules — Detailed Breakdown</h2>
+
+    <div class="module-card no-break">
+        <div class="module-header">
+            <span class="module-badge">app.py</span>
+            <strong>FastAPI Application</strong>
+        </div>
+        <p class="module-desc">The main entry point. Defines two API endpoints and enables CORS for frontend communication.</p>
+        <table>
+            <thead><tr><th>Endpoint</th><th>Method</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>/upload</code></td><td>POST</td><td>Accepts a PDF file, saves it, and creates a FAISS index</td></tr>
+                <tr><td><code>/chat</code></td><td>POST</td><td>Accepts a question, retrieves chunks, returns Gemini's answer</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="module-card no-break">
+        <div class="module-header">
+            <span class="module-badge">upload.py</span>
+            <strong>PDF Text Extraction</strong>
+        </div>
+        <p class="module-desc">Uses <strong>PyMuPDF</strong> (<code>fitz</code>) to extract raw text from all pages of a PDF document.</p>
+        <div class="func-sig">def extract_text(pdf_path) → str</div>
+    </div>
+
+    <div class="module-card no-break">
+        <div class="module-header">
+            <span class="module-badge">chunk.py</span>
+            <strong>Text Chunking</strong>
+        </div>
+        <p class="module-desc">Uses LangChain's <code>RecursiveCharacterTextSplitter</code> to split text into manageable chunks with overlap for context continuity.</p>
+        <ul>
+            <li><strong>Chunk size:</strong> 500 characters</li>
+            <li><strong>Chunk overlap:</strong> 100 characters</li>
+        </ul>
+        <div class="func-sig">def create_chunks(pdf_path) → list[str]</div>
+    </div>
+
+    <div class="module-card no-break">
+        <div class="module-header">
+            <span class="module-badge">model.py</span>
+            <strong>Embedding Model</strong>
+        </div>
+        <p class="module-desc">Loads the <strong>all-MiniLM-L6-v2</strong> model from Sentence-Transformers. A lightweight model producing <strong>384-dimensional</strong> embeddings. Loaded once at import time and shared across all requests.</p>
+        <div class="func-sig">model = SentenceTransformer("all-MiniLM-L6-v2")</div>
+    </div>
+
+    <div class="module-card no-break">
+        <div class="module-header">
+            <span class="module-badge">embeddings.py</span>
+            <strong>Embedding Generation</strong>
+        </div>
+        <p class="module-desc">Combines chunking and encoding: extracts chunks from a PDF and converts them into numerical embeddings.</p>
+        <div class="func-sig">def create_embeddings(pdf_path) → tuple[list[str], numpy.ndarray]</div>
+    </div>
+
+    <div class="module-card no-break">
+        <div class="module-header">
+            <span class="module-badge">index_documents.py</span>
+            <strong>FAISS Index Creation</strong>
+        </div>
+        <p class="module-desc">Creates a FAISS <code>IndexFlatL2</code> (L2/Euclidean distance) index from embeddings and saves both the index and original text chunks to disk.</p>
+        <ul>
+            <li><code>backend/faiss_index/index.faiss</code> — the vector index</li>
+            <li><code>backend/faiss_index/chunks.pkl</code> — the original text chunks (pickled)</li>
+        </ul>
+        <div class="func-sig">def create_index(pdf_path) → None</div>
+    </div>
+
+    <div class="module-card no-break">
+        <div class="module-header">
+            <span class="module-badge">rag.py</span>
+            <strong>Retrieval (Search)</strong>
+        </div>
+        <p class="module-desc">Loads the saved FAISS index, encodes the user's query, and retrieves the <strong>top-3 most similar chunks</strong> using L2 distance.</p>
+        <div class="func-sig">def search_documents(query, k=3) → list[str]</div>
+    </div>
+
+    <div class="module-card no-break">
+        <div class="module-header">
+            <span class="module-badge">gemini.py</span>
+            <strong>Gemini LLM Integration</strong>
+        </div>
+        <p class="module-desc">Sends retrieved chunks + user question to <strong>Google Gemini 3.5 Flash</strong> with a structured prompt. The AI answers only from the provided context and explicitly says when information is not found.</p>
+        <div class="func-sig">def ask_gemini(question, chunks) → str</div>
+        <div class="callout important" style="margin-top: 12px;">
+            <div class="callout-icon">!</div>
+            <div>Requires a valid <strong>GOOGLE_API_KEY</strong> in the <code>.env</code> file at the project root.</div>
+        </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="page-break"></div>
+    <h2><span class="num">5</span> Frontend</h2>
+
+    <div class="module-card no-break">
+        <div class="module-header">
+            <span class="module-badge">index.html</span>
+            <strong>Main UI Page</strong>
+        </div>
+        <p class="module-desc">A single-page application with a sidebar layout:</p>
+        <ul>
+            <li><strong>Left Sidebar:</strong> Logo, PDF upload dropzone (drag & drop), upload progress bar, active document card</li>
+            <li><strong>Main Area:</strong> Chat interface with welcome screen, message bubbles, and input area</li>
+            <li><strong>Mobile responsive:</strong> Collapsible sidebar with hamburger toggle</li>
+        </ul>
+    </div>
+
+    <div class="module-card no-break">
+        <div class="module-header">
+            <span class="module-badge">script.js</span>
+            <strong>Frontend Logic</strong>
+        </div>
+        <p class="module-desc">Handles all UI interactions and API communication:</p>
+        <ul>
+            <li>Drag & drop and click-to-browse file upload</li>
+            <li>API calls to <code>POST /upload</code> and <code>POST /chat</code></li>
+            <li>Chat message rendering with basic markdown formatting</li>
+            <li>Typing indicator animation</li>
+            <li>Toast notifications for errors/warnings</li>
+            <li>Auto-resizing textarea input</li>
+        </ul>
+    </div>
+
+    <div class="module-card no-break">
+        <div class="module-header">
+            <span class="module-badge">style.css</span>
+            <strong>Design System</strong>
+        </div>
+        <p class="module-desc">Premium dark theme with modern design features:</p>
+        <ul>
+            <li>CSS custom properties for colors, spacing, and shadows</li>
+            <li>Glassmorphism effects (backdrop-filter blur)</li>
+            <li>Ambient background blobs with floating animation</li>
+            <li>Smooth micro-animations (fade-in, slide-down, shimmer)</li>
+            <li>Custom scrollbar styling</li>
+        </ul>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="page-break"></div>
+    <h2><span class="num">6</span> How to Run the Project</h2>
+
+    <h3>Prerequisites</h3>
+    <ul>
+        <li><strong>Python 3.11+</strong> installed</li>
+        <li>A valid <strong>Google Gemini API key</strong> (from <a href="https://aistudio.google.com/apikey">Google AI Studio</a>)</li>
+    </ul>
+
+    <h3>Step-by-Step Setup</h3>
+
+    <div class="step no-break">
+        <div class="step-number">1</div>
+        <div class="step-content">
+            <h4>Navigate to the project root</h4>
+            <pre><code>cd "c:\Users\Bhumi\Downloads\Industrial-Knowledge-AI\Industrial-Knowledge-AI"</code></pre>
+        </div>
+    </div>
+
+    <div class="step no-break">
+        <div class="step-number">2</div>
+        <div class="step-content">
+            <h4>Create and activate the virtual environment (first time only)</h4>
+            <pre><code>python -m venv backend\venv
+.\backend\venv\Scripts\Activate.ps1</code></pre>
+        </div>
+    </div>
+
+    <div class="step no-break">
+        <div class="step-number">3</div>
+        <div class="step-content">
+            <h4>Install dependencies</h4>
+            <pre><code>pip install -r backend\requirements.txt
+pip install google-genai</code></pre>
+            <div class="callout note">
+                <div class="callout-icon">i</div>
+                <div><code>google-genai</code> is not in <code>requirements.txt</code> but is required by <code>gemini.py</code>. Install it separately.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="step no-break">
+        <div class="step-number">4</div>
+        <div class="step-content">
+            <h4>Configure the API key</h4>
+            <p>Create or edit the <code>.env</code> file in the <strong>project root</strong>:</p>
+            <pre><code>GOOGLE_API_KEY=your_actual_gemini_api_key_here</code></pre>
+        </div>
+    </div>
+
+    <div class="step no-break">
+        <div class="step-number">5</div>
+        <div class="step-content">
+            <h4>Start the backend server</h4>
+            <div class="callout important">
+                <div class="callout-icon">!</div>
+                <div>You <strong>must</strong> run this from the <strong>project root</strong> directory, NOT from inside <code>backend/</code>.</div>
+            </div>
+            <pre><code># Option A: If venv is activated
+uvicorn backend.app:app --reload
+
+# Option B: Using venv Python directly (recommended)
+& "backend\venv\Scripts\python.exe" -m uvicorn backend.app:app --reload</code></pre>
+            <p>You should see:</p>
+            <pre><code>INFO:     Uvicorn running on http://127.0.0.1:8000
+INFO:     Application startup complete.</code></pre>
+            <div class="callout warning">
+                <div class="callout-icon">⚠</div>
+                <div>First startup takes <strong>15–30 seconds</strong> because it loads the ML model (~80MB). Subsequent reloads are faster.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="step no-break">
+        <div class="step-number">6</div>
+        <div class="step-content">
+            <h4>Open the frontend</h4>
+            <p>Open <code>frontend/index.html</code> in your browser (double-click in File Explorer).</p>
+        </div>
+    </div>
+
+    <!-- SECTION 7 -->
+    <hr>
+    <h2><span class="num">7</span> How to Use</h2>
+
+    <ol>
+        <li><strong>Upload a PDF</strong> — Drag & drop a PDF onto the upload zone in the sidebar, or click to browse</li>
+        <li><strong>Wait for indexing</strong> — The progress bar shows upload and indexing status</li>
+        <li><strong>Ask questions</strong> — Type a question in the chat input and press Enter</li>
+        <li><strong>Get AI answers</strong> — The AI retrieves relevant sections from your PDF and generates an answer using Gemini</li>
+    </ol>
+
+    <!-- SECTION 8 -->
+    <div class="page-break"></div>
+    <h2><span class="num">8</span> API Reference</h2>
+
+    <h3><code>POST /upload</code></h3>
+    <p>Upload a PDF document and index it for question-answering.</p>
+    <table>
+        <thead><tr><th>Parameter</th><th>Type</th><th>Location</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>file</code></td><td>File</td><td>Body (multipart/form-data)</td><td>PDF file to upload</td></tr>
+        </tbody>
+    </table>
+    <p><strong>Response:</strong></p>
+    <pre><code>{ "message": "PDF uploaded and indexed successfully." }</code></pre>
+
+    <hr>
+
+    <h3><code>POST /chat</code></h3>
+    <p>Ask a question about the uploaded document.</p>
+    <table>
+        <thead><tr><th>Parameter</th><th>Type</th><th>Location</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>question</code></td><td>string</td><td>Query param</td><td>The question to ask</td></tr>
+        </tbody>
+    </table>
+    <p><strong>Response:</strong></p>
+    <pre><code>{ "answer": "The answer based on document content..." }</code></pre>
+
+    <hr>
+
+    <h3>Interactive API Docs</h3>
+    <p>FastAPI auto-generates interactive documentation:</p>
+    <table>
+        <thead><tr><th>URL</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>http://127.0.0.1:8000/docs</code></td><td>Swagger UI (interactive testing)</td></tr>
+            <tr><td><code>http://127.0.0.1:8000/redoc</code></td><td>ReDoc (read-only documentation)</td></tr>
+        </tbody>
+    </table>
+
+    <!-- SECTION 9 -->
+    <div class="page-break"></div>
+    <h2><span class="num">9</span> Key Dependencies</h2>
+
+    <table>
+        <thead><tr><th>Package</th><th>Version</th><th>Purpose</th></tr></thead>
+        <tbody>
+            <tr><td><code>fastapi</code></td><td>0.139.0</td><td>Web framework for REST API</td></tr>
+            <tr><td><code>uvicorn</code></td><td>0.51.0</td><td>ASGI server to run FastAPI</td></tr>
+            <tr><td><code>PyMuPDF</code> (fitz)</td><td>—</td><td>PDF text extraction</td></tr>
+            <tr><td><code>langchain-text-splitters</code></td><td>1.1.2</td><td>Text chunking with overlap</td></tr>
+            <tr><td><code>sentence-transformers</code></td><td>5.6.0</td><td>Text embedding model (MiniLM)</td></tr>
+            <tr><td><code>faiss-cpu</code></td><td>—</td><td>Vector similarity search</td></tr>
+            <tr><td><code>google-genai</code></td><td>2.12.1</td><td>Google Gemini API client</td></tr>
+            <tr><td><code>python-dotenv</code></td><td>—</td><td>Load environment variables from .env</td></tr>
+            <tr><td><code>torch</code></td><td>2.13.0</td><td>PyTorch (required by sentence-transformers)</td></tr>
+        </tbody>
+    </table>
+
+    <!-- SECTION 10 -->
+    <h2><span class="num">10</span> Troubleshooting</h2>
+
+    <table>
+        <thead><tr><th>Issue</th><th>Solution</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><code>ModuleNotFoundError: No module named 'fastapi'</code></td>
+                <td>Activate the venv or run with the venv Python directly</td>
+            </tr>
+            <tr>
+                <td><code>ModuleNotFoundError: No module named 'backend'</code></td>
+                <td>Run from the <strong>project root</strong>, not from inside <code>backend/</code></td>
+            </tr>
+            <tr>
+                <td><code>ImportError: cannot import name 'genai'</code></td>
+                <td>Install <code>google-genai</code>: <code>pip install google-genai</code></td>
+            </tr>
+            <tr>
+                <td>Path not recognized error in PowerShell</td>
+                <td>You're in the wrong directory. <code>cd</code> to the project root first</td>
+            </tr>
+            <tr>
+                <td>Server starts but no "startup complete" message</td>
+                <td>Wait 15–30 seconds — the ML model is loading</td>
+            </tr>
+            <tr>
+                <td>Chat returns errors</td>
+                <td>Verify your <code>GOOGLE_API_KEY</code> in <code>.env</code> is valid</td>
+            </tr>
+            <tr>
+                <td>Upload fails from frontend</td>
+                <td>Ensure the backend is running on <code>http://127.0.0.1:8000</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- FOOTER -->
+    <div class="doc-footer">
+        <p>Industrial Knowledge AI — Project Documentation v1.0</p>
+        <p>Generated July 2026</p>
+    </div>
+
+</div>
+
+</body>
+</html>
